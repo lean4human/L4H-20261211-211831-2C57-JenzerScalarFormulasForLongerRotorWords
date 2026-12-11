@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $V$ be any finite-dimensional real vector space with a nondegenerate quadratic form $q$ of arbitrary signature, and write $\\mathcal C=\\mathrm{Cl}(V,q)$.",
+      "id": "ambient-and-signature",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (V : Type) [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]\n    (q : QuadraticForm ℝ V), q.Nondegenerate →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\langle x\\rangle_0$ for the grade-zero coefficient of $x$",
+      "id": "native-scalar",
+      "lean_fragment": "noncomputable def JenzerLongerWords.scalarProjection {V : Type} [AddCommGroup V] [Module ℝ V]\n    (q : QuadraticForm ℝ V) (x : CliffordAlgebra q) : ℝ :=\n  ExteriorAlgebra.algebraMapInv (CliffordAlgebra.equivExterior q x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $k\\ge 1$ and let $B_1,\\ldots,B_k\\in\\mathcal C$ be homogeneous grade-two elements satisfying $B_i^2=-1$ for every $i$ and $B_iB_j=-B_jB_i$ for all $i\\ne j$. The angles $\\theta_1,\\ldots,\\theta_k$ are arbitrary real numbers.",
+      "id": "bivector-and-angle-assumptions",
+      "lean_fragment": "    ∀ (k : ℕ), 1 ≤ k →\n    ∀ (B : Fin k → CliffordAlgebra q),\n      (∀ i : Fin k, CliffordAlgebra.equivExterior q (B i) ∈\n        ExteriorAlgebra.exteriorPower ℝ 2 V) →\n      (∀ i : Fin k, B i ^ 2 = -1) →\n      (∀ i j : Fin k, i ≠ j → B i * B j = -(B j * B i)) →\n    ∀ (θ : Fin k → ℝ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the increasing-order chain and the same-order return product by the following formulas.\n\n$$\nc_i=\\cos(\\theta_i/2),\\qquad s_i=\\sin(\\theta_i/2),\\qquad\nU_i=c_i+s_iB_i,\\qquad \\widetilde U_i=c_i-s_iB_i.\n$$\n\n$$\nP_k=U_1\\cdots U_k,\\qquad Q_k=\\widetilde U_1\\cdots\\widetilde U_k,\\qquad\nQ_k^{-1}=U_k\\cdots U_1.\n$$",
+      "id": "half-angle-rotors-and-word-order",
+      "lean_fragment": "      let indices := List.finRange k\n      let c : Fin k → ℝ := fun i => Real.cos (θ i / 2)\n      let s : Fin k → ℝ := fun i => Real.sin (θ i / 2)\n      let U : Fin k → CliffordAlgebra q :=\n        fun i => algebraMap ℝ (CliffordAlgebra q) (c i) + s i • B i\n      let P := (indices.map U).prod\n      let Q := (indices.map (fun i => CliffordAlgebra.reverse (U i))).prod\n      let Qinv := (indices.reverse.map U).prod",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Encode a signed list of rotor factors as $L=((i_a,\\varepsilon_a))_{a=1}^m$, with $\\varepsilon_a\\in\\{-1,1\\}$ and $1\\le i_a\\le k$. For a set $A\\subseteq\\{1,\\ldots,m\\}$ of positions, define the multiplicities, inversion count and odd support as follows.\n\n$$\n\\begin{aligned}\nN_i(A)&=\\#\\{a\\in A:i_a=i\\},\\\\\nI(A)&=\\#\\{(a,b)\\in A\\times A:a<b,\\ i_a>i_b\\},\\\\\nD(A)&=\\{i\\in\\{1,\\ldots,k\\}:N_i(A)\\text{ is odd}\\}.\n\\end{aligned}\n$$\n\nLet $\\rho=\\langle B_1\\cdots B_k\\rangle_0$. Define $R$ and the signed sum $F$ by the following formulas. The product over $a\\notin A$ ranges over the remaining positions of $L$.\n\n$$\nR(D)=\n\\begin{cases}\n1 & D=\\varnothing,\\\\\n\\rho & D=\\{1,\\ldots,k\\},\\ k\\text{ is odd},\\\\\n0 & \\text{otherwise}.\n\\end{cases}\n$$",
+      "id": "position-selection-and-residual-scalar",
+      "lean_fragment": "noncomputable def JenzerLongerWords.scalarFormula {k : ℕ}\n    (c s : Fin k → ℝ) (fullScalar : ℝ) (word : List (Fin k × Bool)) : ℝ :=\n  let positions : Finset (Fin word.length) := Finset.univ\n  let index (j : Fin word.length) : Fin k := (word.get j).1\n  let signedSine (j : Fin word.length) : ℝ :=\n    if (word.get j).2 then -(s (index j)) else s (index j)\n  ∑ selected ∈ positions.powerset,\n    let count (i : Fin k) : ℕ := (selected.filter (fun j => index j = i)).card\n    let inversions : ℕ :=\n      ((selected ×ˢ selected).filter\n        (fun pair => pair.1 < pair.2 ∧ index pair.2 < index pair.1)).card\n    let oddSupport : Finset (Fin k) := Finset.univ.filter (fun i => count i % 2 = 1)\n    let residualScalar : ℝ :=\n      if oddSupport = ∅ then 1\n      else if oddSupport = Finset.univ ∧ k % 2 = 1 then fullScalar else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nF(L)=\\sum_{A\\subseteq\\{1,\\ldots,m\\}}\n(-1)^{I(A)+\\sum_{i=1}^{k}\\lfloor N_i(A)/2\\rfloor}\n\\left(\\prod_{a\\in A}\\varepsilon_a s_{i_a}\\right)\n\\left(\\prod_{a\\notin A}c_{i_a}\\right)R(D(A)).\n$$",
+      "id": "signed-subset-evaluation",
+      "lean_fragment": "  ∑ selected ∈ positions.powerset,\n    let count (i : Fin k) : ℕ := (selected.filter (fun j => index j = i)).card\n    let inversions : ℕ :=\n      ((selected ×ˢ selected).filter\n        (fun pair => pair.1 < pair.2 ∧ index pair.2 < index pair.1)).card\n    let oddSupport : Finset (Fin k) := Finset.univ.filter (fun i => count i % 2 = 1)\n    let residualScalar : ℝ :=\n      if oddSupport = ∅ then 1\n      else if oddSupport = Finset.univ ∧ k % 2 = 1 then fullScalar else 0\n    (-1 : ℝ) ^ (inversions + ∑ i : Fin k, count i / 2) *\n      (∏ j ∈ selected, signedSine j) *\n      (∏ j ∈ positions \\ selected, c (index j)) * residualScalar",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\n\\langle P_k Q_k^n\\rangle_0\n  &=F(L_+\\mathbin{\\Vert}L_-^{[n]}), && n\\in\\mathbb N,\\\\",
+      "id": "chain-with-repeated-return",
+      "lean_fragment": "      let forward := indices.map (fun i => (i, false))\n      let returning := indices.map (fun i => (i, true))\n      let fullScalar := JenzerLongerWords.scalarProjection q (indices.map B).prod\n      (∀ n : ℕ, JenzerLongerWords.scalarProjection q (P * Q ^ n) =\n        JenzerLongerWords.scalarFormula c s fullScalar\n          (forward ++ (List.replicate n returning).flatten)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\langle P_k Q_k P_k Q_k^{-1}\\rangle_0\n  &=F(L_+\\mathbin{\\Vert}L_-\\mathbin{\\Vert}L_+\\mathbin{\\Vert}L_+^{\\mathrm{rev}}).",
+      "id": "four-block-inverse-return",
+      "lean_fragment": "      JenzerLongerWords.scalarProjection q (P * Q * P * Qinv) =\n        JenzerLongerWords.scalarFormula c s fullScalar\n          (forward ++ returning ++ forward ++ forward.reverse)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f27dea96bd1ec433ace647c4d50f6e10a080f170",
+  "reading": {
+    "en": {
+      "contribution": "The target evaluates both words as signed sums over selected factor positions. The inputs are half-angle trigonometric values and the grade-zero coefficient of the increasing product of the bivector family.",
+      "credit": "Nik Jenzer poses the two longer-word evaluations in the third open direction of his paper and supplies the Clifford algebra conventions. The signed sum over rotor positions is the formulation supplied for this registration.",
+      "motivation": "The scalar part measures how ordered rotor factors combine. Evaluating the two longer words shows how repeating the return or appending its inverse changes the scalar, across arbitrary family sizes and real angles.",
+      "statement": "Define the increasing-order chain and the same-order return product by the following formulas.\n\n$$\nc_i=\\cos(\\theta_i/2),\\qquad s_i=\\sin(\\theta_i/2),\\qquad\nU_i=c_i+s_iB_i,\\qquad \\widetilde U_i=c_i-s_iB_i.\n$$\n\n$$\nP_k=U_1\\cdots U_k,\\qquad Q_k=\\widetilde U_1\\cdots\\widetilde U_k,\\qquad\nQ_k^{-1}=U_k\\cdots U_1.\n$$\n\nJenzer asks for the scalar parts of the longer words $P_kQ_k^n$ and $P_kQ_kP_kQ_k^{-1}$. Evaluate them by proving the following signed subset-sum formula.\n\nEncode a signed list of rotor factors as $L=((i_a,\\varepsilon_a))_{a=1}^m$, with $\\varepsilon_a\\in\\{-1,1\\}$ and $1\\le i_a\\le k$. For a set $A\\subseteq\\{1,\\ldots,m\\}$ of positions, define the multiplicities, inversion count and odd support as follows.\n\n$$\n\\begin{aligned}\nN_i(A)&=\\#\\{a\\in A:i_a=i\\},\\\\\nI(A)&=\\#\\{(a,b)\\in A\\times A:a<b,\\ i_a>i_b\\},\\\\\nD(A)&=\\{i\\in\\{1,\\ldots,k\\}:N_i(A)\\text{ is odd}\\}.\n\\end{aligned}\n$$\n\nLet $\\rho=\\langle B_1\\cdots B_k\\rangle_0$. Define $R$ and the signed sum $F$ by the following formulas. The product over $a\\notin A$ ranges over the remaining positions of $L$.\n\n$$\nR(D)=\n\\begin{cases}\n1 & D=\\varnothing,\\\\\n\\rho & D=\\{1,\\ldots,k\\},\\ k\\text{ is odd},\\\\\n0 & \\text{otherwise}.\n\\end{cases}\n$$\n\n$$\nF(L)=\\sum_{A\\subseteq\\{1,\\ldots,m\\}}\n(-1)^{I(A)+\\sum_{i=1}^{k}\\lfloor N_i(A)/2\\rfloor}\n\\left(\\prod_{a\\in A}\\varepsilon_a s_{i_a}\\right)\n\\left(\\prod_{a\\notin A}c_{i_a}\\right)R(D(A)).\n$$\n\nWrite $L_+=((1,1),\\ldots,(k,1))$ and $L_-=((1,-1),\\ldots,(k,-1))$. Write $\\Vert$ for concatenation, $L_-^{[n]}$ for $n$ concatenated copies, and $L_+^{\\mathrm{rev}}$ for the reversed list. Prove both identities for every family and angle vector in the assumptions, with $n=0$ giving the empty list of return factors.\n\n$$\n\\begin{aligned}\n\\langle P_k Q_k^n\\rangle_0\n  &=F(L_+\\mathbin{\\Vert}L_-^{[n]}), && n\\in\\mathbb N,\\\\\n\\langle P_k Q_k P_k Q_k^{-1}\\rangle_0\n  &=F(L_+\\mathbin{\\Vert}L_-\\mathbin{\\Vert}L_+\\mathbin{\\Vert}L_+^{\\mathrm{rev}}).\n\\end{aligned}\n$$",
+      "title": "Scalar formulas for Jenzer's longer rotor words"
+    },
+    "zh": {
+      "contribution": "冻结命题以所选因子位置的带符号子集和求出两个长字的标量，所需数据是各角的半角三角函数值和双向量族递增乘积的零阶系数。",
+      "credit": "Nik Jenzer 在论文第三个开放方向提出两个长字的求值问题，并给出所用的 Clifford 代数约定。按因子位置编写的带符号求和公式是本次题目登记采用的表述。",
+      "motivation": "转子相乘的顺序会影响乘积的标量部分。求出两个长字的标量，可以说明在任意族大小及实角下，重复同序返回或在四段乘积中加入返回的逆元会带来怎样的影响。",
+      "statement": "用下式定义按指标递增相乘的链与同序返回乘积。\n\n$$\nc_i=\\cos(\\theta_i/2),\\qquad s_i=\\sin(\\theta_i/2),\\qquad\nU_i=c_i+s_iB_i,\\qquad \\widetilde U_i=c_i-s_iB_i.\n$$\n\n$$\nP_k=U_1\\cdots U_k,\\qquad Q_k=\\widetilde U_1\\cdots\\widetilde U_k,\\qquad\nQ_k^{-1}=U_k\\cdots U_1.\n$$\n\nJenzer 提出求长字 $P_kQ_k^n$ 与 $P_kQ_kP_kQ_k^{-1}$ 的标量部分。求这两个值，并证明下述带符号的子集求和公式。\n\n用序列 $L=((i_a,\\varepsilon_a))_{a=1}^m$ 表示带符号的转子因子，其中 $\\varepsilon_a\\in\\{-1,1\\}$ 且 $1\\le i_a\\le k$。对位置集合 $A\\subseteq\\{1,\\ldots,m\\}$，定义各指标的出现次数、逆序数与出现奇数次的指标集合。\n\n$$\n\\begin{aligned}\nN_i(A)&=\\#\\{a\\in A:i_a=i\\},\\\\\nI(A)&=\\#\\{(a,b)\\in A\\times A:a<b,\\ i_a>i_b\\},\\\\\nD(A)&=\\{i\\in\\{1,\\ldots,k\\}:N_i(A)\\text{ 为奇数}\\}.\n\\end{aligned}\n$$\n\n令 $\\rho=\\langle B_1\\cdots B_k\\rangle_0$，用下式定义 $R$ 与带符号的和 $F$。其中对 $a\\notin A$ 所取的乘积遍历 $L$ 中的其余位置。\n\n$$\nR(D)=\n\\begin{cases}\n1 & D=\\varnothing,\\\\\n\\rho & D=\\{1,\\ldots,k\\},\\ k\\text{ 为奇数},\\\\\n0 & \\text{其余情形}.\n\\end{cases}\n$$\n\n$$\nF(L)=\\sum_{A\\subseteq\\{1,\\ldots,m\\}}\n(-1)^{I(A)+\\sum_{i=1}^{k}\\lfloor N_i(A)/2\\rfloor}\n\\left(\\prod_{a\\in A}\\varepsilon_a s_{i_a}\\right)\n\\left(\\prod_{a\\notin A}c_{i_a}\\right)R(D(A)).\n$$\n\n记 $L_+=((1,1),\\ldots,(k,1))$、$L_-=((1,-1),\\ldots,(k,-1))$。用 $\\Vert$ 表示拼接，用 $L_-^{[n]}$ 表示将 $n$ 个副本依次拼接，用 $L_+^{\\mathrm{rev}}$ 表示反向排列。证明下列等式对满足假设的每个双向量族及每组角度成立。$n=0$ 时返回因子的序列为空。\n\n$$\n\\begin{aligned}\n\\langle P_k Q_k^n\\rangle_0\n  &=F(L_+\\mathbin{\\Vert}L_-^{[n]}), && n\\in\\mathbb N,\\\\\n\\langle P_k Q_k P_k Q_k^{-1}\\rangle_0\n  &=F(L_+\\mathbin{\\Vert}L_-\\mathbin{\\Vert}L_+\\mathbin{\\Vert}L_+^{\\mathrm{rev}}).\n\\end{aligned}\n$$",
+      "title": "Jenzer 的长转子字的标量公式"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-211831-2C57-JenzerScalarFormulasForLongerRotorWords",
+  "review_scope": {
+    "boundary_cases": "Zero returns leave the forward chain, and one return yields the same-order loop of the paper. Empty position sets and empty residual support use the multiplicative unit. The family size starts at one.",
+    "correspondence": {
+      "conclusion": "Both native scalar coefficients equal the indicated signed sum of real products indexed by subsets of factor positions. The first identity holds for every natural return exponent, including zero.",
+      "correspondence": "The half-angle rotors and chain order follow pages five, eight and nine. The two words follow page thirty-two. List positions preserve repetitions, and the scalar evaluation keeps the full odd support term.",
+      "definitions": "The scalar is the native grade-zero coefficient. The rotors use half angles. The return is the ordered product of individual reversions, and its inverse uses the original rotors in descending index order.",
+      "hypotheses": "Use every finite-dimensional real space with a nondegenerate quadratic form, every positive family size, homogeneous pairwise anticommuting bivectors squaring to negative one, and arbitrary real angles.",
+      "reviewer": "site-review-OoVj0kwzr5FfwgkxtpVAAcWKyH0FGKYN9s5PNw6I2AE",
+      "scope": "This formalizes the two named words in the third open direction. The natural exponent follows the neighboring polynomial power convention. Powers of the complete loop and the numerical three-factor observation concern distinct words.",
+      "source_statement": "Nik Jenzer names the chain followed by a power of the same-order return and the four-block word ending in the inverse return in the third open direction on page thirty-two."
+    },
+    "dependencies": "Mathlib provides the native Clifford algebra, its exterior grading and finite sums. Jenzer defines the underlying objects and proves the one-return case. The registered long-word equalities are separate proof obligations.",
+    "domains": "The spaces are finite-dimensional over the reals with arbitrary nondegenerate signature. Indices and positions are finite, angle entries are real, and the repeat count is natural.",
+    "nonvacuity": "In a negative definite real Clifford algebra a central unit vector times each of the remaining orthogonal unit vectors gives an admissible family for every positive size. Any real angle vector is allowed for each family.",
+    "preparer": "site-publication-f27dea96bd1ec433ace647c4d50f6e10a080f170",
+    "reviewer": "site-review-OoVj0kwzr5FfwgkxtpVAAcWKyH0FGKYN9s5PNw6I2AE",
+    "source_sha256": "84eea475b14c4f7c08a64d08528aa7fa95d1b47085ce7d3484d2e6eadc265bd3",
+    "target_digest": "b6263688e4f5348efffd8d6195d1b4369b1ffb747c45951cdbc452792c30f901"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nik Jenzer"
+    ],
+    "locator": "Chapter Eight, subsection Four, the third open front on page thirty-two, in the opening sentence and the closing clause about the remaining longer words.",
+    "path": "README.md",
+    "prior_credit": "Nik Jenzer posed the evaluation of the two longer rotor words. The signed sum over positions is the formulation supplied for this target.",
+    "revision": "f27dea96bd1ec433ace647c4d50f6e10a080f170",
+    "sha256": "84eea475b14c4f7c08a64d08528aa7fa95d1b47085ce7d3484d2e6eadc265bd3"
+  },
+  "source_digest": "84eea475b14c4f7c08a64d08528aa7fa95d1b47085ce7d3484d2e6eadc265bd3",
+  "sources": {
+    "README.md": {
+      "sha256": "84eea475b14c4f7c08a64d08528aa7fa95d1b47085ce7d3484d2e6eadc265bd3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nnoncomputable def JenzerLongerWords.scalarProjection {V : Type} [AddCommGroup V] [Module ℝ V]\n    (q : QuadraticForm ℝ V) (x : CliffordAlgebra q) : ℝ :=\n  ExteriorAlgebra.algebraMapInv (CliffordAlgebra.equivExterior q x)\n\nnoncomputable def JenzerLongerWords.scalarFormula {k : ℕ}\n    (c s : Fin k → ℝ) (fullScalar : ℝ) (word : List (Fin k × Bool)) : ℝ :=\n  let positions : Finset (Fin word.length) := Finset.univ\n  let index (j : Fin word.length) : Fin k := (word.get j).1\n  let signedSine (j : Fin word.length) : ℝ :=\n    if (word.get j).2 then -(s (index j)) else s (index j)\n  ∑ selected ∈ positions.powerset,\n    let count (i : Fin k) : ℕ := (selected.filter (fun j => index j = i)).card\n    let inversions : ℕ :=\n      ((selected ×ˢ selected).filter\n        (fun pair => pair.1 < pair.2 ∧ index pair.2 < index pair.1)).card\n    let oddSupport : Finset (Fin k) := Finset.univ.filter (fun i => count i % 2 = 1)\n    let residualScalar : ℝ :=\n      if oddSupport = ∅ then 1\n      else if oddSupport = Finset.univ ∧ k % 2 = 1 then fullScalar else 0\n    (-1 : ℝ) ^ (inversions + ∑ i : Fin k, count i / 2) *\n      (∏ j ∈ selected, signedSine j) *\n      (∏ j ∈ positions \\ selected, c (index j)) * residualScalar\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]\n    (q : QuadraticForm ℝ V), q.Nondegenerate →\n    ∀ (k : ℕ), 1 ≤ k →\n    ∀ (B : Fin k → CliffordAlgebra q),\n      (∀ i : Fin k, CliffordAlgebra.equivExterior q (B i) ∈\n        ExteriorAlgebra.exteriorPower ℝ 2 V) →\n      (∀ i : Fin k, B i ^ 2 = -1) →\n      (∀ i j : Fin k, i ≠ j → B i * B j = -(B j * B i)) →\n    ∀ (θ : Fin k → ℝ),\n      let indices := List.finRange k\n      let c : Fin k → ℝ := fun i => Real.cos (θ i / 2)\n      let s : Fin k → ℝ := fun i => Real.sin (θ i / 2)\n      let U : Fin k → CliffordAlgebra q :=\n        fun i => algebraMap ℝ (CliffordAlgebra q) (c i) + s i • B i\n      let P := (indices.map U).prod\n      let Q := (indices.map (fun i => CliffordAlgebra.reverse (U i))).prod\n      let Qinv := (indices.reverse.map U).prod\n      let forward := indices.map (fun i => (i, false))\n      let returning := indices.map (fun i => (i, true))\n      let fullScalar := JenzerLongerWords.scalarProjection q (indices.map B).prod\n      (∀ n : ℕ, JenzerLongerWords.scalarProjection q (P * Q ^ n) =\n        JenzerLongerWords.scalarFormula c s fullScalar\n          (forward ++ (List.replicate n returning).flatten)) ∧\n      JenzerLongerWords.scalarProjection q (P * Q * P * Qinv) =\n        JenzerLongerWords.scalarFormula c s fullScalar\n          (forward ++ returning ++ forward ++ forward.reverse)\n",
+    "state": "preparing",
+    "target_digest": "b6263688e4f5348efffd8d6195d1b4369b1ffb747c45951cdbc452792c30f901"
+  },
+  "target_id": "proposition"
+}
