@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-211831-2C57-JenzerScalarFormulasForLongerRotorWords",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Define the increasing-order chain and the same-order return product by the following formulas.\n\n$$\nc_i=\\cos(\\theta_i/2),\\qquad s_i=\\sin(\\theta_i/2),\\qquad\nU_i=c_i+s_iB_i,\\qquad \\widetilde U_i=c_i-s_iB_i.\n$$\n\n$$\nP_k=U_1\\cdots U_k,\\qquad Q_k=\\widetilde U_1\\cdots\\widetilde U_k,\\qquad\nQ_k^{-1}=U_k\\cdots U_1.\n$$\n\nJenzer asks for the scalar parts of the longer words $P_kQ_k^n$ and $P_kQ_kP_kQ_k^{-1}$. Evaluate them by proving the following signed subset-sum formula.\n\nEncode a signed list of rotor factors as $L=((i_a,\\varepsilon_a))_{a=1}^m$, with $\\varepsilon_a\\in\\{-1,1\\}$ and $1\\le i_a\\le k$. For a set $A\\subseteq\\{1,\\ldots,m\\}$ of positions, define the multiplicities, inversion count and odd support as follows.\n\n$$\n\\begin{aligned}\nN_i(A)&=\\#\\{a\\in A:i_a=i\\},\\\\\nI(A)&=\\#\\{(a,b)\\in A\\times A:a<b,\\ i_a>i_b\\},\\\\\nD(A)&=\\{i\\in\\{1,\\ldots,k\\}:N_i(A)\\text{ is odd}\\}.\n\\end{aligned}\n$$\n\nLet $\\rho=\\langle B_1\\cdots B_k\\rangle_0$. Define $R$ and the signed sum $F$ by the following formulas. The product over $a\\notin A$ ranges over the remaining positions of $L$.\n\n$$\nR(D)=\n\\begin{cases}\n1 & D=\\varnothing,\\\\\n\\rho & D=\\{1,\\ldots,k\\},\\ k\\text{ is odd},\\\\\n0 & \\text{otherwise}.\n\\end{cases}\n$$\n\n$$\nF(L)=\\sum_{A\\subseteq\\{1,\\ldots,m\\}}\n(-1)^{I(A)+\\sum_{i=1}^{k}\\lfloor N_i(A)/2\\rfloor}\n\\left(\\prod_{a\\in A}\\varepsilon_a s_{i_a}\\right)\n\\left(\\prod_{a\\notin A}c_{i_a}\\right)R(D(A)).\n$$\n\nWrite $L_+=((1,1),\\ldots,(k,1))$ and $L_-=((1,-1),\\ldots,(k,-1))$. Write $\\Vert$ for concatenation, $L_-^{[n]}$ for $n$ concatenated copies, and $L_+^{\\mathrm{rev}}$ for the reversed list. Prove both identities for every family and angle vector in the assumptions, with $n=0$ giving the empty list of return factors.\n\n$$\n\\begin{aligned}\n\\langle P_k Q_k^n\\rangle_0\n  &=F(L_+\\mathbin{\\Vert}L_-^{[n]}), && n\\in\\mathbb N,\\\\\n\\langle P_k Q_k P_k Q_k^{-1}\\rangle_0\n  &=F(L_+\\mathbin{\\Vert}L_-\\mathbin{\\Vert}L_+\\mathbin{\\Vert}L_+^{\\mathrm{rev}}).\n\\end{aligned}\n$$",
+          "title": "Scalar formulas for Jenzer's longer rotor words",
+          "value": "An explicit evaluation for both words in terms of the angle data and one scalar coefficient of the bivector family determines the effect of the return factors for every family size and return exponent in the question."
+        },
+        "zh": {
+          "statement": "用下式定义按指标递增相乘的链与同序返回乘积。\n\n$$\nc_i=\\cos(\\theta_i/2),\\qquad s_i=\\sin(\\theta_i/2),\\qquad\nU_i=c_i+s_iB_i,\\qquad \\widetilde U_i=c_i-s_iB_i.\n$$\n\n$$\nP_k=U_1\\cdots U_k,\\qquad Q_k=\\widetilde U_1\\cdots\\widetilde U_k,\\qquad\nQ_k^{-1}=U_k\\cdots U_1.\n$$\n\nJenzer 提出求长字 $P_kQ_k^n$ 与 $P_kQ_kP_kQ_k^{-1}$ 的标量部分。求这两个值，并证明下述带符号的子集求和公式。\n\n用序列 $L=((i_a,\\varepsilon_a))_{a=1}^m$ 表示带符号的转子因子，其中 $\\varepsilon_a\\in\\{-1,1\\}$ 且 $1\\le i_a\\le k$。对位置集合 $A\\subseteq\\{1,\\ldots,m\\}$，定义各指标的出现次数、逆序数与出现奇数次的指标集合。\n\n$$\n\\begin{aligned}\nN_i(A)&=\\#\\{a\\in A:i_a=i\\},\\\\\nI(A)&=\\#\\{(a,b)\\in A\\times A:a<b,\\ i_a>i_b\\},\\\\\nD(A)&=\\{i\\in\\{1,\\ldots,k\\}:N_i(A)\\text{ 为奇数}\\}.\n\\end{aligned}\n$$\n\n令 $\\rho=\\langle B_1\\cdots B_k\\rangle_0$，用下式定义 $R$ 与带符号的和 $F$。其中对 $a\\notin A$ 所取的乘积遍历 $L$ 中的其余位置。\n\n$$\nR(D)=\n\\begin{cases}\n1 & D=\\varnothing,\\\\\n\\rho & D=\\{1,\\ldots,k\\},\\ k\\text{ 为奇数},\\\\\n0 & \\text{其余情形}.\n\\end{cases}\n$$\n\n$$\nF(L)=\\sum_{A\\subseteq\\{1,\\ldots,m\\}}\n(-1)^{I(A)+\\sum_{i=1}^{k}\\lfloor N_i(A)/2\\rfloor}\n\\left(\\prod_{a\\in A}\\varepsilon_a s_{i_a}\\right)\n\\left(\\prod_{a\\notin A}c_{i_a}\\right)R(D(A)).\n$$\n\n记 $L_+=((1,1),\\ldots,(k,1))$、$L_-=((1,-1),\\ldots,(k,-1))$。用 $\\Vert$ 表示拼接，用 $L_-^{[n]}$ 表示将 $n$ 个副本依次拼接，用 $L_+^{\\mathrm{rev}}$ 表示反向排列。证明下列等式对满足假设的每个双向量族及每组角度成立。$n=0$ 时返回因子的序列为空。\n\n$$\n\\begin{aligned}\n\\langle P_k Q_k^n\\rangle_0\n  &=F(L_+\\mathbin{\\Vert}L_-^{[n]}), && n\\in\\mathbb N,\\\\\n\\langle P_k Q_k P_k Q_k^{-1}\\rangle_0\n  &=F(L_+\\mathbin{\\Vert}L_-\\mathbin{\\Vert}L_+\\mathbin{\\Vert}L_+^{\\mathrm{rev}}).\n\\end{aligned}\n$$",
+          "title": "Jenzer 的长转子字的标量公式",
+          "value": "由角度数据与双向量族的一个标量系数显式求出两个长字的标量部分，可确定任意族大小和任意返回指数下返回因子的作用。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Nik Jenzer"
+        ],
+        "locator": "Chapter Eight, subsection Four, the third open front on page thirty-two, in the opening sentence and the closing clause about the remaining longer words.",
+        "path": "README.md",
+        "prior_credit": "Nik Jenzer posed the evaluation of the two longer rotor words. The signed sum over positions is the formulation supplied for this target.",
+        "revision": "f27dea96bd1ec433ace647c4d50f6e10a080f170",
+        "sha256": "84eea475b14c4f7c08a64d08528aa7fa95d1b47085ce7d3484d2e6eadc265bd3"
+      },
+      "state": "preparing",
+      "target_digest": "b6263688e4f5348efffd8d6195d1b4369b1ffb747c45951cdbc452792c30f901"
+    }
+  }
 }
