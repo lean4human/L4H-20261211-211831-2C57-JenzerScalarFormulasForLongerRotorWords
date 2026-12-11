@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The domain allows indefinite and definite signatures. Admissibility is checked for the chosen family.",
+      "clause": "ambient-and-signature",
+      "conclusion": "Both rotor identities are evaluated in the Clifford algebra of the chosen quadratic form.",
+      "definitions": "The Clifford algebra is associated with this quadratic form on the real vector space.",
+      "dependencies": "Mathlib supplies finite-dimensional real modules, quadratic forms and Clifford algebras.",
+      "hypotheses": "Finite dimensionality is a typeclass and nondegeneracy is an implication hypothesis on the form.",
+      "nonvacuity": "A negative definite real plane supplies the ambient hypotheses and a unit bivector.",
+      "quantifiers": "The outer quantifiers range over real vector spaces and every quadratic form on the chosen space.",
+      "scope_and_credit": "Jenzer defines the ambient setting in subsection one of chapter two on page eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Clifford unit projects to one and every grade-two element projects to zero.",
+      "clause": "native-scalar",
+      "conclusion": "The projection extracts precisely the scalar coefficient in the grade decomposition of the native Clifford algebra.",
+      "definitions": "The exterior equivalence reads the grading and exterior augmentation extracts the degree-zero coefficient.",
+      "dependencies": "The exterior equivalence reads coefficients. The target word products use native Clifford multiplication.",
+      "hypotheses": "The real finite-dimensional nondegenerate setting agrees with Jenzer’s grade convention.",
+      "nonvacuity": "Both scalar and grade-two elements exist in the Clifford algebra of a negative definite plane.",
+      "quantifiers": "The scalar projection accepts every element of the Clifford algebra of the chosen form.",
+      "scope_and_credit": "Nik Jenzer defines this scalar projection as the grade-zero coefficient in Definition Two point One on page eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Size one has no distinct pairs, and the grade and square conditions still apply.",
+      "clause": "bivector-and-angle-assumptions",
+      "conclusion": "Both longer-word identities use the same family and angle assumptions.",
+      "definitions": "The finite index type carries the family and angle entries. Exterior degree two specifies homogeneous bivectors.",
+      "dependencies": "The grade check and native Clifford product use Mathlib. The family construction appears on page ten.",
+      "hypotheses": "Each square is negative one and distinct bivectors anticommute. The family’s scalar support may be nonzero.",
+      "nonvacuity": "The central-vector construction in a negative definite space gives an admissible family of each positive size.",
+      "quantifiers": "Every positive size, every admissible indexed bivector family and every real angle vector are quantified.",
+      "scope_and_credit": "Jenzer defines the anticommuting unit family and the separate star condition on page ten.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero angle gives the Clifford unit without dividing by a trigonometric coefficient.",
+      "clause": "half-angle-rotors-and-word-order",
+      "conclusion": "Both chains use increasing order. The inverse return uses the original rotors in decreasing order.",
+      "definitions": "The coefficients are cosine and sine of the half angle. Reversion fixes the scalar and negates the grade-two contribution.",
+      "dependencies": "Pages five and eight through nine specify the rotor laws. The target uses the ordered finite index list.",
+      "hypotheses": "The square of negative one and the real trigonometric identity give the two-sided rotor inverse.",
+      "nonvacuity": "A unit bivector with nonzero half-angle sine gives different bivector signs in the rotor and its reversion.",
+      "quantifiers": "A rotor is formed at every index for each admissible bivector family and real angle vector.",
+      "scope_and_credit": "The chain and same-order return are Jenzer’s definitions. The inverse form follows from the factorwise inverse.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty selection has zero multiplicities and inversions. Nonempty even support and proper odd support have zero scalar.",
+      "clause": "position-selection-and-residual-scalar",
+      "conclusion": "The empty support contributes one. Full support of odd size retains its native scalar. Other supports contribute zero.",
+      "definitions": "Multiplicities count equal indices. An inversion is an earlier selected position with a larger index. The support retains odd counts.",
+      "dependencies": "The reduction uses swaps, pair elimination and cyclic scalar invariance, as in the source material on pages eight through twelve.",
+      "hypotheses": "Anticommutation supplies the sign for swapping distinct factors. The negative square supplies the sign for eliminating a pair.",
+      "nonvacuity": "A single selected position can create odd support. Jenzer’s triangle on page fifteen shows that full odd support can carry a scalar.",
+      "quantifiers": "Every subset of factor positions contributes. Repeated indices at distinct positions remain distinguishable.",
+      "scope_and_credit": "Jenzer supplies the subset-product rules. Counting factor positions and splitting residual support are part of the registered formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty coefficient products have value one. With all angles zero, only the empty subset yields a nonzero summand.",
+      "clause": "signed-subset-evaluation",
+      "conclusion": "Each real coefficient product is multiplied by the residual scalar of its odd support.",
+      "definitions": "The sign exponent adds strict inversions and floored half counts. The selected and unselected positions supply signed sines and cosines respectively.",
+      "dependencies": "The formula uses Mathlib powersets, finite products and sums, natural division and parity.",
+      "hypotheses": "The square and anticommutation laws govern the pair-elimination and inversion signs.",
+      "nonvacuity": "A return list with a nonzero half-angle sine and cosine allows different selections of repeated occurrences of one index.",
+      "quantifiers": "The finite sum covers all subsets of the word positions and the inner count sum covers all rotor indices.",
+      "scope_and_credit": "The target’s signed sum builds on Jenzer’s subset expansion and sign rules to evaluate the two words he names.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero returns leave the forward chain. One return gives the loop that Jenzer evaluates in Theorem Five point Two.",
+      "clause": "chain-with-repeated-return",
+      "conclusion": "The native scalar of the chain followed by a power of the return equals the sum for the forward list followed by that many return lists.",
+      "definitions": "The positive list encodes the forward chain and the repeated negative list encodes the same-order return.",
+      "dependencies": "The equality uses the common native projection, half-angle coefficients and position sum.",
+      "hypotheses": "The finite real Clifford setting, bivector laws and common angle vector apply to all copies of the return.",
+      "nonvacuity": "For one bivector the exponent two gives the inverse of the rotor and the scalar changes with the half angle.",
+      "quantifiers": "The first equality quantifies every natural return exponent for each admissible family and angle vector.",
+      "scope_and_credit": "Page thirty-two names the product without separately specifying the exponent domain. Natural exponents including zero follow the neighboring polynomial convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With one bivector the word reduces to the square of its rotor. With all angles zero the product is the unit.",
+      "clause": "four-block-inverse-return",
+      "conclusion": "The native scalar of the four-block word equals the signed sum obtained by concatenating the corresponding lists in order.",
+      "definitions": "The blocks are positive forward, same-order negative return, positive forward and descending positive inverse return.",
+      "dependencies": "The inverse rewrite uses Jenzer’s rotor identity on pages five and nine. Native Clifford multiplication evaluates the word.",
+      "hypotheses": "Reversion and the unit-square condition give the factorwise inverse relation used in the fourth block.",
+      "nonvacuity": "In a negative definite plane with one bivector the scalar of this squared rotor varies as the cosine of the full angle.",
+      "quantifiers": "The second equality holds for every admissible family and angle vector independently of the first exponent.",
+      "scope_and_credit": "Jenzer names all four blocks on page thirty-two. The registered sum evaluates that product.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fa0261e5250744d3824475f6b1da8cc5426ecbfa8d4b26f7e69c1b1f428ae691",
+  "repository": "lean4human/L4H-20261211-211831-2C57-JenzerScalarFormulasForLongerRotorWords",
+  "reviewer_operation": "site-review-OoVj0kwzr5FfwgkxtpVAAcWKyH0FGKYN9s5PNw6I2AE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The third open direction on page thirty-two opens by naming the two words covered here and closes by identifying the remaining longer words as open. Pages five and eight through ten fix the real Clifford setting, unit bivectors, native scalar, half angles and increasing order. Both named words retain those data. The first uses natural exponents including zero, a registration convention consistent with the neighboring Chebyshev polynomial discussion. The second expresses the inverse return as original rotors in descending order. The signed sum is supplied for this registration and preserves the scalar of full odd support. The neighboring complete-loop power question concerns a different word. Jenzer is credited with proposing the evaluations.",
+  "source_digest": "84eea475b14c4f7c08a64d08528aa7fa95d1b47085ce7d3484d2e6eadc265bd3",
+  "target_id": "proposition"
+}
