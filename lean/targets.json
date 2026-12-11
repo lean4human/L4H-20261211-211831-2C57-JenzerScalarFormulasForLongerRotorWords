@@ -24,6 +24,30 @@
           "value": "由角度数据与双向量族的一个标量系数显式求出两个长字的标量部分，可确定任意族大小和任意返回指数下返回因子的作用。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero returns leave the forward chain, and one return yields the same-order loop of the paper. Empty position sets and empty residual support use the multiplicative unit. The family size starts at one.",
+        "correspondence": {
+          "conclusion": "Both native scalar coefficients equal the indicated signed sum of real products indexed by subsets of factor positions. The first identity holds for every natural return exponent, including zero.",
+          "correspondence": "The half-angle rotors and chain order follow pages five, eight and nine. The two words follow page thirty-two. List positions preserve repetitions, and the scalar evaluation keeps the full odd support term.",
+          "definitions": "The scalar is the native grade-zero coefficient. The rotors use half angles. The return is the ordered product of individual reversions, and its inverse uses the original rotors in descending index order.",
+          "hypotheses": "Use every finite-dimensional real space with a nondegenerate quadratic form, every positive family size, homogeneous pairwise anticommuting bivectors squaring to negative one, and arbitrary real angles.",
+          "reviewer": "site-review-OoVj0kwzr5FfwgkxtpVAAcWKyH0FGKYN9s5PNw6I2AE",
+          "scope": "This formalizes the two named words in the third open direction. The natural exponent follows the neighboring polynomial power convention. Powers of the complete loop and the numerical three-factor observation concern distinct words.",
+          "source_statement": "Nik Jenzer names the chain followed by a power of the same-order return and the four-block word ending in the inverse return in the third open direction on page thirty-two."
+        },
+        "dependencies": "Mathlib provides the native Clifford algebra, its exterior grading and finite sums. Jenzer defines the underlying objects and proves the one-return case. The registered long-word equalities are separate proof obligations.",
+        "domains": "The spaces are finite-dimensional over the reals with arbitrary nondegenerate signature. Indices and positions are finite, angle entries are real, and the repeat count is natural.",
+        "evidence": {
+          "audit_sha256": "451503a233da160e15dea4d6b08d394d81046e08c2aa9fc7013ba7bd664403e5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fa0261e5250744d3824475f6b1da8cc5426ecbfa8d4b26f7e69c1b1f428ae691"
+        },
+        "nonvacuity": "In a negative definite real Clifford algebra a central unit vector times each of the remaining orthogonal unit vectors gives an admissible family for every positive size. Any real angle vector is allowed for each family.",
+        "preparer": "site-publication-f27dea96bd1ec433ace647c4d50f6e10a080f170",
+        "reviewer": "site-review-OoVj0kwzr5FfwgkxtpVAAcWKyH0FGKYN9s5PNw6I2AE",
+        "source_sha256": "84eea475b14c4f7c08a64d08528aa7fa95d1b47085ce7d3484d2e6eadc265bd3",
+        "target_digest": "b6263688e4f5348efffd8d6195d1b4369b1ffb747c45951cdbc452792c30f901"
+      },
       "source": {
         "authors": [
           "Nik Jenzer"
@@ -34,7 +58,7 @@
         "revision": "f27dea96bd1ec433ace647c4d50f6e10a080f170",
         "sha256": "84eea475b14c4f7c08a64d08528aa7fa95d1b47085ce7d3484d2e6eadc265bd3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b6263688e4f5348efffd8d6195d1b4369b1ffb747c45951cdbc452792c30f901"
     }
   }
